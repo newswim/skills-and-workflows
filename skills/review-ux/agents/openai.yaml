@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review UX and visual design"
+  short_description: "Assess a user journey and prioritize UX findings"
+  default_prompt: "Use $review-ux to evaluate the main user journey, cite evidence, and recommend fixes with retest steps."
