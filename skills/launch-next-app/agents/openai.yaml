@@ -1,0 +1,4 @@
+interface:
+  display_name: "Launch a Next.js app"
+  short_description: "Launch Next.js with Vercel, Supabase, DNS and Resend"
+  default_prompt: "Use $launch-next-app to check this repository and launch it with Vercel, Supabase Auth, a custom domain and Resend."
