@@ -24,6 +24,7 @@ Start with a goal a person cares about. End with what worked, what failed, what 
 - [ ] **Run a baseline.** Give the goal without naming the controls. Check the result independently. Record active time, waiting, wrong turns, help and outcome errors.
 - [ ] **Add a complication.** Try interruption, invalid input, delayed feedback or a stale result. Check whether the person can tell what happened, recover and continue.
 - [ ] **Inspect the presentation.** Compare identical content at wide and narrow sizes, in quiet and busy states. Include keyboard use, zoom and supported themes. Record untested combinations.
+- [ ] **Inspect individual controls.** Follow the [control inspection guide](references/controls.md). Compare the left and right inner spacing, label-to-icon gap, centering, focus ring and hit area in full views and close crops. Check every dropdown treatment, including native arrows and compact variants. Record the control evidence for V6 and V8.
 - [ ] **Check critical failures.** Evaluate each [critical check](references/rubric.md#critical-checks) before grading, including during a partial review.
 - [ ] **Rate and explain.** Tie each rating to evidence. Show UX and visual points separately. Use the [scoring rules](references/rubric.md#scoring) or the optional [calculator](scripts/score.ts).
 - [ ] **Prioritize and retest.** Lead with blocked goals and misleading outcomes. Give each finding a stable ID, reproduction steps, user impact, a proposed change and a testable expected result. Keep implementation separate unless requested.

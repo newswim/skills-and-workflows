@@ -7,7 +7,7 @@ Playbooks for people and coding agents. Each folder under [skills](skills) holds
 | Workflow | Use it for | Shortcuts |
 | --- | --- | --- |
 | [Launch a Next.js app](skills/launch-next-app/SKILL.md) | Take an idea through a tested release on GitHub and Vercel with Supabase Auth, DNS and Resend. Resume at any stage. | [Diagram](skills/launch-next-app/SKILL.md#what-can-run-together) · [Launch record](skills/launch-next-app/assets/launch-record.md) · [DNS diagnostics](skills/launch-next-app/references/domains.md) · [Email flow](skills/launch-next-app/references/email.md) |
-| [Review UX and visual design](skills/review-ux/SKILL.md) | Review a journey, critique a screenshot or compare revisions. Score UX and visual design with evidence. | [Rubric](skills/review-ux/references/rubric.md) · [Scenarios](skills/review-ux/references/scenarios.md) · [Report](skills/review-ux/assets/report.md) |
+| [Review UX and visual design](skills/review-ux/SKILL.md) | Review a journey, critique a screenshot or compare revisions. Score UX and visual design with evidence. | [Rubric](skills/review-ux/references/rubric.md) · [Scenarios](skills/review-ux/references/scenarios.md) · [Controls](skills/review-ux/references/controls.md) · [Report](skills/review-ux/assets/report.md) |
 
 ## Run a workflow
 

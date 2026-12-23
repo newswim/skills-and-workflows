@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-function rows(markdown: string) {
+function rows(markdown: string, pattern = /^[KUV]\d+$/) {
   const result = new Map<string, string[]>();
   for (const line of markdown.split(/\r?\n/)) {
     const cells = line
@@ -12,7 +12,7 @@ function rows(markdown: string) {
       .split(/(?<!\\)\|/)
       .map((cell) => cell.trim());
     const [id, ...values] = cells;
-    if (!/^[KUV]\d+$/.test(id)) continue;
+    if (!pattern.test(id)) continue;
     if (result.has(id)) throw new Error("Duplicate row " + id);
     result.set(id, values);
   }
@@ -26,6 +26,21 @@ const missing = (text?: string) => !text || ["—", "-", "–"].includes(text);
 
 export function score(markdown: string) {
   const report = rows(markdown);
+  // The template declares the edition. Older reports sometimes cite it only in prose.
+  const edition = markdown.match(/^- Rubric — UX and visual design (\d+\.\d+)\b/im)?.[1];
+  const legacy = edition
+    ? edition === "2.1"
+    : /\brubric 2\.1\b/i.test(markdown) && !/\brubric 2\.2\b/i.test(markdown);
+  const controls = rows(markdown, /^C[1-9]\d*$/);
+
+  function hasControlEvidence(evidence: string) {
+    const ids = evidence.match(/\bC[1-9]\d*\b/g);
+    return ids?.every((id) => {
+      const cells = controls.get(id);
+      return cells?.length === 4 && !cells.some(missing);
+    });
+  }
+
   const gaps: string[] = [];
   const blocked: string[] = [];
   for (const id of report.keys()) {
@@ -63,6 +78,7 @@ export function score(markdown: string) {
       if (
         !methods.includes(method) ||
         missing(evidence) ||
+        (!legacy && (id === "V6" || id === "V8") && !hasControlEvidence(evidence)) ||
         (rating === "4" &&
           (missing(harder) || (["U1", "U3"].includes(id) && method !== "human-unprompted")))
       ) {

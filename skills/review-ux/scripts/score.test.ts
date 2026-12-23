@@ -4,13 +4,16 @@ import { test } from "node:test";
 import { score } from "./score.ts";
 
 const template = readFileSync(new URL("../assets/report.md", import.meta.url), "utf8");
+const control =
+  "| C1 | Filter at 320px | 12px insets, 8px gap, centered | Longest fits | Open filter |";
 const fixture = (rating: number) =>
   template
+    .replace("| C1 | — | — | — | — |", control)
     .replaceAll("| unchecked | — |", "| pass | T1 |")
-    .replace(
-      /^(\| [UV]\d+ \| [^|]+)\| — \| — \| — \| — \|$/gm,
-      (_, label) => label + "| " + rating + " | human-unprompted | T1 | T2 |",
-    );
+    .replace(/^(\| [UV]\d+ \| [^|]+)\| — \| — \| — \| — \|$/gm, (_, label) => {
+      const evidence = /^\| V[68] /.test(label) ? "T1 C1" : "T1";
+      return label + "| " + rating + " | human-unprompted | " + evidence + " | T2 |";
+    });
 const allFour = fixture(4);
 const allThree = fixture(3);
 
@@ -88,4 +91,38 @@ test("worked example supports two ratings and one critical check", () => {
   assert.equal(review.result, "Partial");
   assert.equal(review.gaps.length, 14);
   for (const id of ["K3", "U6", "V7"]) assert.equal(review.gaps.includes(id), false);
+});
+
+test("control inspection must be present, complete and cited by both rows", () => {
+  for (const report of [
+    allThree.replace(control, ""),
+    allThree.replace("12px insets, 8px gap, centered", "—"),
+    allThree.replaceAll("T1 C1", "T1"),
+    allThree.replaceAll("T1 C1", "T1 C1 C2"),
+  ]) {
+    const review = score(report);
+    assert.deepEqual(review.gaps, ["V6", "V8"]);
+    assert.equal(review.visual, null);
+    assert.equal(review.result, "Partial");
+  }
+  assert.deepEqual(score(allThree.replace("T1 C1", "T1")).gaps, ["V6"]);
+  assert.throws(() => score(allThree + "\n" + control), /Duplicate/);
+});
+
+test("recorded defects and explained static surfaces can still be scored", () => {
+  assert.equal(score(allThree.replace("Longest fits", "Arrow crowds border")).result, "B");
+  const report = allThree.replace(
+    control,
+    "| C1 | Static print page | No controls in print | Headings align at 200% | Print preview |",
+  );
+  assert.equal(score(report).result, "B");
+});
+
+test("reports explicitly using edition 2.1 retain their scores", () => {
+  const report = allThree.replace(control, "").replaceAll("T1 C1", "T1");
+  assert.equal(score(report.replace("2.2", "2.1")).result, "B");
+  assert.equal(score(report + "\nPrior general rubric 2.1").result, "Partial");
+  const unspecified = report.replace(/^- Rubric .+$/m, "");
+  assert.equal(score(unspecified).result, "Partial");
+  assert.equal(score(unspecified + "\nReviewed with general rubric 2.1").result, "B");
 });

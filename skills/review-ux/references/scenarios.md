@@ -21,8 +21,9 @@ For a product with a specialized output, inspect the actual artifact. For exampl
 1. For discovery, give an outcome without naming controls. Record the first action, hesitation, mistakes and any help. Ask the participant to explain the result after the attempt. Separate first-time users from practiced users and automated walkthroughs.
 2. Measure active time separately from required consumption time and system wait. Record unnecessary steps, repeat attempts, input errors and incorrect outcomes. Keep start and stop conditions consistent.
 3. Compare the same content in wide and narrow layouts. Include empty, typical and crowded states, a warning overlapping another state and supported appearance modes. Check touch, keyboard, visible focus, 200% zoom and relevant assistive technology. Document which were actually used.
-4. For a proposed 4, repeat a more demanding case and explain what it adds. A slow response followed by a successful retry is one complication. Switching records during a retry and verifying both results can be a harder second case.
-5. Save sanitized evidence only. A useful citation gives the task, action, observed outcome and location, such as “T2, 390 × 844, compact view, two identical labels after truncation. Reopen the selector to reproduce.” Avoid collecting identifying data.
+4. Run the [control inspection](controls.md) at both sizes. Compare how much room remains on each side of a label and its icon. Test the longest value, keyboard focus and the narrowest repeated row. Check a partially edited value before saving.
+5. For a proposed 4, repeat a more demanding case and explain what it adds. A slow response followed by a successful retry is one complication. Switching records during a retry and verifying both results can be a harder second case.
+6. Save sanitized evidence only. A useful citation gives the task, action, observed outcome and location, such as “T2, 390 × 844, compact view, two identical labels after truncation. Reopen the selector to reproduce.” Avoid collecting identifying data.
 
 ## Compare revisions
 
